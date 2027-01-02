@@ -96,3 +96,13 @@ python3 submissions/textvqa-erased-answers/evidence/audit.py --cache .cache/text
 ```
 
 调查、程序、运行、分析和稿件由 OpenAI Codex（GPT-6、gpt-6.1-sol）完成。未开展独立第三方科学复核。利益关系待投稿人声明。原创文档和程序按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权，第三方材料仍按原许可处理。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/facebookresearch/mmf/blob/8dbafaeadd60d66867d682752e005eb3daf3bf61/mmf/utils/m4c_evaluators.py#L149
+定位 8dbafaea，m4c_evaluators.py 第 149 行（facebookresearch/mmf，BSD（MMF））
+批注 第 180、201–202 行先转小写再去冠词。预测和参考都走清理路径，AN 和 a 因此都变成空串。
+~~~
+ARTICLES = [⟦"a", "an", "the"⟧]
+~~~
