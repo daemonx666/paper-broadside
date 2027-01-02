@@ -118,3 +118,15 @@ python3.12 -m venv .venv
 [audit.py](evidence/audit.py)是原创审计程序。[results.json](evidence/results.json)是本次完整实跑的原创汇总和派生数值。两者可以公开，不包含上游源码、原始导航指令、照片、地图、对象坐标、边界框或视点序列。上游资料在运行时从原始公开入口取得，并保留原权利及限制。基于 Matterport3D 的相关材料仍应遵守其[使用协议](https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf)，本稿不以原创结果许可重新授权第三方数据。
 
 OpenAI Codex（GPT-6、gpt-6.1-sol）参与公开资料检索、版本核实、实验设计、原程序执行、脚本编写和中文写作。这些步骤属于同一自动化工作流，不计作独立复现。利益关系待投稿人声明。原创代码和文档采用 MITNC-1.0，原创结果数据采用 CC BY 4.0。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/YanyuanQiao/HOP-REVERIE-Challenge/blob/74738b314e1fc9defb570ce3598dab3989b9be51/r2r_src/eval.py#L80-L82
+定位 74738b31，eval.py 第 80–82 行（YanyuanQiao/HOP-REVERIE-Challenge，MIT）
+批注 第 181–185 行先要求可见且物距不超过 3 米。此处检查终点候选中有没有目标，正确指认另算。
+~~~
+if self.objProposals.__contains__(end_viewpoint_id):
+    if ⟦str(gt['objId']) in self.objProposals[end_viewpoint_id]['objId']⟧:
+        self.scores['visible'].append(1)
+~~~
