@@ -129,3 +129,17 @@ python3 evidence/audit.py --output recomputed-core.json
 OpenAI Codex（GPT-6、gpt-6.1-sol）参与公开来源检索、第一方数据比对、原创脚本、全量复算和文稿起草。第三方公开记录仅作线索来源。AI 完成复算和交叉检查，未开展独立第三方复核。利益关系待投稿人声明。
 
 原创文稿与代码按MITNC-1.0（No Claude）提供，原创派生计数和哈希清单按CC BY 4.0提供。第三方论文、代码和原始数据仅链接公开来源，保留各自许可，不随附件重新授权。
+
+## 证据摘抄
+
+### 对照 · 数据
+来源 https://github.com/daemonx666/paper-broadside/blob/0d6c3bd1537dadcb7b1e25898b7feb6247624309/submissions/socialiqa-conflicting-dev-keys/evidence/results.json#L144-L148
+定位 0d6c3bd1，results.json 第 144–148 行，开发集第 12、942 行的 DataDecide 复算记录（CC BY 4.0）
+批注 两次都预测 B。按基线 accuracy.py（3532cd8e）第 15 行的逐行判分口径，对照标准答案 A、B，依次得到 0、1。预测来自 DataDecide 公开记录。
+~~~
+"primary_answer_both": ⟦"B"⟧,
+"primary_credit_in_row_order": [
+  0,
+  1
+]
+~~~
