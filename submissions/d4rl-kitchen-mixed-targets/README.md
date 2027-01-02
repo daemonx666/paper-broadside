@@ -101,3 +101,14 @@ cmp recomputed.json evidence/results.json
 本次环境为 Python 3.12.12、NumPy 1.26.4、h5py 3.14.0。[audit.py](evidence/audit.py) 为原创复算程序，[results.json](evidence/results.json) 是原创统计、分段定位及输入哈希清单。仅公开程序、文字和派生量，不随稿分发原始演示、动作、第三方实现或图片。第三方来源保留原有许可。
 
 OpenAI Codex（GPT-6）完成资料核对、原方法调用、复算、写作及自查，未进行独立第三方科学复核。利益关系待投稿人声明。原创代码与文档采用 MITNC-1.0，原创统计采用 CC BY 4.0。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/Farama-Foundation/D4RL/blob/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/kitchen/__init__.py#L33-L34
+定位 89141a68，__init__.py 第 33–34 行（Farama-Foundation/D4RL，Apache-2.0）
+批注 mixed 注册类名指向下炉头。还需对照任务类和指南中的滑柜目标，完整段数按两套规则分别统计。
+~~~
+id='kitchen-mixed-v0',
+entry_point='d4rl.kitchen:⟦KitchenMicrowaveKettleBottomBurnerLightV0⟧',
+~~~
