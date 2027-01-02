@@ -99,3 +99,13 @@ uv pip install --python .venv/bin/python torch==2.8.0 numpy==2.3.5 pycocotools==
 ```
 
 公开附件只含原创程序和构造实验汇总。未附第三方程序、图片、真实标注和权重，第三方代码保留原许可。原创文字与代码按 MITNC-1.0、原创数据按 CC BY 4.0 提供。OpenAI Codex（GPT-6、gpt-6.1-terra）参与检索、核对、构造对照、执行、撰稿及网页验收。未代作本人核实声明。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/THU-MIG/yolov10/blob/453c6e38a51e9d1d5a2aa5fb7f1014a711913397/ultralytics/models/yolo/detect/val.py#L296
+定位 453c6e38，val.py 第 296 行（THU-MIG/yolov10，AGPL-3.0）
+批注 这里更新局部统计字典。对照 engine/model.py 第 511–518 行，核对 Python 最终返回的是哪个对象。
+~~~
+stats[self.metrics.keys[-1]], stats[self.metrics.keys[-2]] = ⟦eval.stats[:2]⟧  # update mAP50-95 and mAP50
+~~~
