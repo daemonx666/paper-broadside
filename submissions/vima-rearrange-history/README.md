@@ -99,3 +99,13 @@ python3.12 -m venv .venv
 - [results.json](evidence/results.json)保存本次实跑结果，包括运行版本、源文件哈希、逐步坐标、当前误差、待完成目标数和成功标志。仅含原创受控实验数据。
 
 OpenAI Codex（GPT-6、gpt-6.1-sol、gpt-6.1-terra）参与资料检索、版本核对、实验设计、执行、脚本编写、写作及网页验收。各次复算使用同源代码。原创代码和文档适用 MITNC-1.0，原创结果数据适用 CC BY 4.0。第三方论文及代码只提供公开链接，保留原许可。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/vimalabs/VIMABench/blob/97e0af11e126fd477c9d81eeabfb6c739021c680/vima_bench/tasks/task_suite/rearrangement/rearrange_base.py#L480
+定位 97e0af11，rearrange_base.py 第 480 行（vimalabs/VIMABench，MIT）
+批注 这里查剩余目标数。相同终态换用新清单时 A 未完成，成功和失败标记都为假。清单为空后还要检查干扰物。
+~~~
+all_achieved = ⟦len(self.goals) == 0⟧
+~~~
