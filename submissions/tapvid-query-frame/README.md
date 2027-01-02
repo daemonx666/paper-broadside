@@ -92,3 +92,14 @@ python3.12 -m venv .venv
 OpenAI Codex（GPT-6、gpt-6.1-sol、gpt-6.1-terra）参与问题筛选、公开来源检索、代码路径追踪、原创脚本、合成对照、写作及网页验收。新旧代码来自同一个项目，重复运行不算独立外部印证。
 
 本稿原创文字与脚本按 MITNC-1.0（No Claude）提供，原创合成输入和复算结果按 CC BY 4.0 提供。第三方论文与代码仅引用公开固定来源，保留各自权利和许可。附件不包含第三方源码、原始数据或论文资产。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/google-deepmind/tapnet/blob/10ffedb1ca8ed752321b6e6691482e2e66e580f0/evaluation_datasets.py#L106-L107
+定位 10ffedb1，evaluation_datasets.py 第 106–107 行（google-deepmind/tapnet，Apache-2.0）
+批注 每个点排除自己的查询帧。三帧例子中分母从 3 变为 2，同一时刻的其他点仍可能计分。
+~~~
+query_frame = np.round(query_frame).astype(np.int32)
+evaluation_points = ⟦one_hot_eye[query_frame] == 0⟧
+~~~
