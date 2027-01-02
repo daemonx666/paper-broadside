@@ -95,3 +95,17 @@ uv pip install --python .venv-sam/bin/python torch==2.8.0 numpy==2.3.5
 ```
 
 只公开本文、原创脚本和合成输入的实跑汇总，第三方代码保留原 [Apache-2.0 许可](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/LICENSE)，未随稿分发。原创文字和代码按本站 MITNC-1.0 提供，原创数据按 CC BY 4.0 提供。OpenAI Codex（GPT-6、gpt-6.1-sol、gpt-6.1-terra）参与检索、原函数审查、对照设计、执行、写作和互动核对。本次自查不计作外部人工复现。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/utils/amg.py#L171-L175
+定位 dca509fe，amg.py 第 171–175 行（facebookresearch/segment-anything，Apache-2.0）
+批注 并集先沿最后一维用有符号 16 位整数求和，再用 32 位。第 168 行交集也这样算，第一步就可能溢出。
+~~~
+unions = (
+    (masks > (mask_threshold - threshold_offset))
+    .sum(-1, ⟦dtype=torch.int16⟧)
+    .sum(-1, dtype=torch.int32)
+)
+~~~
