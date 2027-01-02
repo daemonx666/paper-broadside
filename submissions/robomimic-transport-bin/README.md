@@ -92,3 +92,13 @@ MUJOCO_GL=disable VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THRE
 核查时查阅论文两个版本、历史安装指引、数据迁移说明和公开代码，按论文与任务名、两个属性及箱底接触检索登记、投稿、上游讨论和修订，未找到对此条件另作朝向判定的说明。接触是源码公开写明的代理条件，可以是有意的工程取舍。每箱质量为 26.41 千克，标准初始化只在小范围内随机化位姿。没有证明自然开局会产生倒扣、原始演示有误或策略学会利用该条件。旧版函数和新版仿真共用同一批接触，不能据此声称完成了两个物理环境的独立复现。
 
 仅公开原创文字、程序和派生统计，无上游源码、模型、场景资产或示范轨迹。文档与代码按 MITNC-1.0 提供，原创数据按 CC BY 4.0 提供，第三方材料保留原许可。OpenAI Codex（GPT-6、gpt-6.1-terra）参与调查、设计对照、仿真、核对、撰稿和网页验收。未代作人工核实声明。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/ARISE-Initiative/robosuite/blob/d9baa17d5328d7b0ec15ecda54c76c61bb983124/robosuite/models/objects/group/transport.py#L175
+定位 d9baa17d，transport.py 第 175 行（ARISE-Initiative/robosuite，MIT）
+批注 判定载荷是否接触箱底。仅凭这个接触条件无法区分内外两侧，垃圾箱还有第 167 行的对应检查。
+~~~
+return SU.check_contact(self.sim, ⟦self.target_bin.base_geoms⟧, self.payload.contact_geoms)
+~~~
