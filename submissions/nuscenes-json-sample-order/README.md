@@ -88,3 +88,13 @@ MPLBACKEND=Agg .venv/bin/python -B evidence/audit.py --work fixture-run > rerun.
 ```
 
 本稿文字与原创程序按 MITNC-1.0 提供，原创数据和汇总按 CC BY 4.0 提供。上游工具保留[原许可](https://github.com/nutonomy/nuscenes-devkit/blob/b40adc467b919192899405d9b77871afee8efa07/LICENSE.txt)。仅附原创程序和统计。OpenAI Codex（GPT-6、gpt-6.1-terra）参与查重、论文和源码核对、编程、实跑、撰稿与互动验收。各组对照依赖同一套实现，不计作外部独立印证。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/nutonomy/nuscenes-devkit/blob/b40adc467b919192899405d9b77871afee8efa07/python-sdk/nuscenes/eval/detection/algo.py#L53
+定位 b40adc46，algo.py 第 53 行（nutonomy/nuscenes-devkit，Apache-2.0）
+批注 先按置信度和下标排，再反转。同分时原列表里靠后的框先评。首框是否命中与完整 AP 要分开看。
+~~~
+sortind = [i for (v, i) in ⟦sorted((v, i) for (i, v) in enumerate(pred_confs))⟧][::-1]
+~~~
