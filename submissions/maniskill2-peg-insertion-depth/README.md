@@ -122,3 +122,13 @@ curl -fsSL --retry 2 'https://raw.githubusercontent.com/haosulab/ManiSkill/493be
 ```
 
 只提交原创文档、程序与派生统计，未附上游源码、示范轨迹、权重或资产。第三方内容保留[代码许可](https://github.com/mani-skill/ManiSkill/blob/493be36121a9dd06071a57172274babe617b789f/LICENSE)和[数据集声明](https://huggingface.co/datasets/haosulab/ManiSkill2)。文档与代码按 MITNC-1.0、原创数据按 CC BY 4.0 提供。OpenAI Codex（GPT-6、gpt-6.1-sol、gpt-6.1-terra）参与选题、资料查验、几何复算、写作和网页验收。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/mani-skill/ManiSkill/blob/475c3725c7f3fc4f2266b5de583313bba0a37fdf/mani_skill2/envs/assembly/peg_insertion_side.py#L168
+定位 475c3725，peg_insertion_side.py 第 168 行（mani-skill/ManiSkill，Apache-2.0）
+批注 沿孔轴只检验销头坐标是否至少为 −0.015 米，横向另有两项判断。这一步没有检查后半根是否入孔。
+~~~
+x_flag = ⟦-0.015⟧ <= peg_head_pos_at_hole[0]
+~~~
