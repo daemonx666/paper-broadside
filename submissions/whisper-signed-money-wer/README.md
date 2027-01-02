@@ -85,3 +85,15 @@ python3.12 -m venv .venv
 ```
 
 [Whisper 源码](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE)及 [VoxPopuli 材料](https://github.com/facebookresearch/voxpopuli/blob/f7a3bb98d664e1d031763ec4f7639c4a530c64e9/README.md#license)保留各自许可。本文与原创程序按本站 MITNC-1.0 提供，原创构造数据和统计按 CC BY 4.0 提供。OpenAI Codex（GPT-6、gpt-6.1-sol、gpt-6.1-terra）参与检索、核对、实验、写作和互动验收。辅助工具与 Whisper 均来自 OpenAI。本文为 AI 辅助核查，不代表独立人工复核。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/normalizers/english.py#L333-L335
+定位 86098128，english.py 第 333–335 行（openai/whisper，MIT）
+批注 读到货币单位时重新给前缀赋值。与第 328 行的负号前缀对照，再将单位换成 units 做比较。
+~~~
+if value is not None:
+    ⟦prefix = self.following_prefixers[current]⟧
+    yield output(value)
+~~~
