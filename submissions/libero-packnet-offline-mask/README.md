@@ -94,3 +94,13 @@ python3.12 -m venv .venv
 本机为 macOS arm64、CPython 3.12.16、PyTorch 2.8.0，CPU 单线程。两个进程分别通过网络和本地缓存重放，[汇总 JSON](evidence/result.json)逐字节一致。不同数值库可能影响末位和剪枝并列。未运行完整训练、真实检查点或机器人仿真，未独立核对表 2 的原始逐次得分。
 
 OpenAI Codex（GPT-6）检索、阅读原文和代码、设计实验、编写执行脚本并起草。OpenAI Codex（gpt-6.1-terra）协助核对表单预览。使用同一作者项目的不同路径作对照。人工核对及利益关系见 PR 中的实际声明。仅附原创核查程序和构造实验汇总，不附第三方代码、模型或数据。原创文档和程序按 MITNC-1.0、原创汇总按 CC BY 4.0 提供，第三方材料保留原许可。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/lifelong/evaluate.py#L179
+定位 8f1084e3，evaluate.py 第 179 行（Lifelong-Robot-Learning/LIBERO，MIT）
+批注 第 174 行先把后续任务的权重清零，这里再读入存档。若存档仍有这些权重，构造例的输出就从 2 变为 −1。
+~~~
+algo.policy.⟦load_state_dict(sd)⟧
+~~~
