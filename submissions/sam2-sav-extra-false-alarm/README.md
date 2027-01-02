@@ -112,3 +112,16 @@ done
 按论文名、编号、视频评测器和计分机制核对本站登记、投稿、作者仓库历史和公开讨论。没有找到同一项本站登记。只验证了公开代码在指定输入上的行为，没有运行 SAM 2、统计真实序列或重新计算任何论文排名。不同版本和辅助检查共享代码来源。
 
 本文与原创程序按 MITNC-1.0 提供，原创输入设计和统计按 CC BY 4.0 提供。官方评测软件及其引用的实现保留[原有许可](https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/sav_dataset/LICENSE)。没有随稿分发第三方代码、图片或数据。OpenAI Codex（GPT-6、gpt-6.1-terra）参与检索、复算、写作和网页核对。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/sav_dataset/utils/sav_benchmark.py#L250-L253
+定位 2b90b9f5，sav_benchmark.py 第 250–253 行（facebookresearch/sam2，Apache-2.0）
+批注 真值和预测出现过的对象都会累积。一次提前的误报可以使后面的空帧也参与这个对象的计分。
+~~~
+self.objects_in_gt.update(set(gt_objects))
+self.objects_in_masks.update(set(mask_objects))
+
+all_objects = ⟦self.objects_in_gt.union(self.objects_in_masks)⟧
+~~~
